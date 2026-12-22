@@ -1,24 +1,22 @@
-
 import numpy as np
+from numpy.typing import ArrayLike
 
-def solve(a, b):
 
-    a = np.array(a)
-    b = np.array(b)
+def solve(a: ArrayLike, b: ArrayLike) -> float:
+    a, b = np.array(a, float), np.array(b, float)
+    n1, n2 = len(a), len(b)
+    x1, x2 = 0, 0
+    for i in a:
+        if i == 1: x1 += 1
+    for i in b:
+        if i == 1: x2 += 1
+    P1 = x1 / n1
+    P2 = x2 / n2
 
-    n1 = len(a)
-    n2 = len(b)
+    P = (x1 + x2) / (n1 + n2)
 
-    p1 = np.mean(a)
-    p2 = np.mean(b)
+    StandardError = np.sqrt(P*(1-P)*(1/n1 + 1/n2))
 
-    pooled = (np.sum(a) + np.sum(b)) / (n1 + n2)
-
-    se = np.sqrt(pooled * (1 - pooled) * (1/n1 + 1/n2))
-
-    if se == 0:
-        return float('nan')
-
-    z = (p1 - p2) / se
-
-    return float(z)
+    Z = (P1 - P2)/StandardError
+    return Z
+    pass
