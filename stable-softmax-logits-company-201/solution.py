@@ -6,16 +6,10 @@ def solve(logits: ArrayLike) -> np.ndarray:
 
     logits = np.array(logits, dtype=float)
 
-    m = np.max(logits)
+    logits = logits - np.max(logits)
 
-    Prob = []
-    denominator = 0
+    exp_values = np.exp(logits)
 
-    for i in logits:
-        val = np.exp(i - m)
-        Prob.append(val)
-        denominator += val
+    probabilities = exp_values / np.sum(exp_values)
 
-    Prob = np.array(Prob) / denominator
-
-    return Prob
+    return probabilities
