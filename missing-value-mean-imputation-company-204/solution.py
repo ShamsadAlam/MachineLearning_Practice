@@ -1,24 +1,10 @@
-
 import numpy as np
-from numpy.typing import ArrayLike
 
-def solve(X: ArrayLike) -> np.ndarray:
-    X = np.array(X, float)
+def solve(X):
 
-    for i in range(X.shape[1]):
-        # Extract current column
-        col = X[:, i]
+    X = np.array(X, dtype=float, copy=True)
 
-        # Find non-NaN values
-        valid = ~np.isnan(col)
-
-        # If column has at least one valid value
-        if np.any(valid):
-            
-            # Calculate column mean
-            mean = np.mean(col[valid])
-
-            # Replace NaN with mean
-            col[~valid] = mean
-
+    for j in range(X.shape[1]):
+        col=X[:,j]; m=np.nanmean(col)
+        col[np.isnan(col)]=m
     return X
