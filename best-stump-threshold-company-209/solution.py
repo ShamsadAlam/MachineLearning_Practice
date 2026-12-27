@@ -21,8 +21,7 @@ def solve(x, y):
 
         threshold = (x[i] + x[i-1]) / 2
 
-        left = y[:i]
-        right = y[i:]
+        left, right = y[:i], y[i:]
 
         score = (len(left)*gini(left) +
                  len(right)*gini(right)) / len(y)
