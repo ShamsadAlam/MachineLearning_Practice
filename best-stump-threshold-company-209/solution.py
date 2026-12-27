@@ -1,32 +1,37 @@
 import numpy as np
-from numpy.typing import ArrayLike
 
-
-def solve(x: ArrayLike, y: ArrayLike) -> float:
-    import numpy as np
-
+def gini(y):
+    p = np.mean(y == 1)
+    return 1 - p**2 - (1-p)**2
 
 def solve(x, y):
-    x = np.asarray(x, dtype=float)
-    y = np.asarray(y, dtype=int)
-    order = np.argsort(x, kind="stable")
-    x = x[order]
-    y = y[order]
-    best = None
+    x = np.array(x, dtype=float)
+    y = np.array(y, dtype=int)
+
+    # Sort x and maintain corresponding y
+    idx = np.argsort(x)     # np.argsort() returns the indices that would sort the array, rather than directly sorting it.
+    x, y = x[idx], y[idx]
+
+    best_score = float('inf')
+    best_threshold = None
+
     for i in range(1, len(x)):
-        if x[i] == x[i - 1]:
+        if x[i] == x[i-1]:
             continue
-        threshold = (x[i] + x[i - 1]) / 2
-        score = (i * _gini(y[:i]) + (len(y) - i) * _gini(y[i:])) / len(y)
-        if best is None or score < best[0] - 1e-12:
-            best = (score, threshold)
-    if best is None:
-        raise ValueError("need at least two distinct feature values")
-    return float(best[1])
 
+        threshold = (x[i] + x[i-1]) / 2
 
-def _gini(labels):
-    p = np.mean(labels == 1)
-    return 1 - p * p - (1 - p) * (1 - p)
+        left = y[:i]
+        right = y[i:]
 
-    pass
+        score = (len(left)*gini(left) +
+                 len(right)*gini(right)) / len(y)
+
+        if score < best_score:
+            best_score = score
+            best_threshold = threshold
+
+    if best_threshold is None:
+        raise ValueError("Need two distinct feature values")
+
+    return float(best_threshold)
