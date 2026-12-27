@@ -1,14 +1,7 @@
 import numpy as np
 
 def solve(X):
-    X=np.asarray(X,float)
-    return ((X[:,None,:]-X[None,:,:])**2).sum(axis=2)
-
-
-import numpy as np
-
-def solve(X):
-    X = np.array(X, dtype=float)
+    X = np.array(X, float)
     n = len(X)
 
     result = np.zeros((n, n))
