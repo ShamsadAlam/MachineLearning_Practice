@@ -10,4 +10,4 @@ def solve(prior: float, likelihood_h1: float, likelihood_h0: float) -> float:
     if den == 0:
         raise ValueError("Total evidence probability is zero")
         
-    return num/den
+    return float(num/den)
