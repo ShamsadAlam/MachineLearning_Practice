@@ -18,10 +18,10 @@ def solve(y: ArrayLike, test_size: float = 0.2, seed: int = 0):
         rng.shuffle(idx)
 
         # Calculate number of test samples
-        n_test = int(len(idx) * test_size)
+        k = int(len(idx) * test_size)
 
         # Split indices
-        test_idx.extend(idx[:n_test])
-        train_idx.extend(idx[n_test:])
+        test_idx.extend(idx[:k])
+        train_idx.extend(idx[k:])
 
     return np.sort(train_idx), np.sort(test_idx)
