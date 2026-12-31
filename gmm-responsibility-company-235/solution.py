@@ -9,8 +9,7 @@ def solve(x: float, mu: ArrayLike, sigma: ArrayLike,
     pi = np.array(pi, dtype=float)
 
     # Calculate Gaussian probabilities
-    prob = (pi / (sigma * np.sqrt(2 * np.pi))) * \
-           np.exp(-0.5 * ((x - mu) / sigma)**2)
+    prob = (pi / (sigma * np.sqrt(2 * np.pi))) * np.exp(-0.5 * ((x - mu) / sigma)**2)
 
     # Normalize probabilities
     return prob / np.sum(prob)
