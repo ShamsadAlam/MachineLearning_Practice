@@ -9,7 +9,9 @@ def solve(
     eps: float = 1e-05,
 ) -> np.ndarray:
     X = np.array(X, float)
-    mean = np.mean(X, axis=-1, keepdims=True)
+    mean = np.mean(X, axis=-1, keepdims=True)   
+    # - axis=-1: Calculate along the last axis (each row). 
+    # - keepdims=True: Keep dimensions so NumPy can broadcast correctly.
     var = np.var(X, axis=-1, keepdims=True)
 
     normalized = (X - mean) / np.sqrt(var + eps)
